@@ -1,0 +1,115 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: $sidebar-width;
+  background: $color-surface;
+  border-right: 1px solid $color-border;
+  padding: $spacing-5 $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+
+  .sidebar-brand {
+    font-weight: 700;
+    font-size: $font-size-lg;
+    padding: 0 $spacing-2;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-1;
+  }
+
+  .sidebar-link {
+    padding: $spacing-3;
+    border-radius: $radius-sm;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover {
+      background: $color-surface-alt;
+      color: $color-text-primary;
+    }
+
+    &.active {
+      background: rgba($color-primary, 0.15);
+      color: $color-primary;
+    }
+  }
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: $topbar-height;
+  border-bottom: 1px solid $color-border;
+  @include flex(row, center, space-between);
+  padding: 0 $spacing-6;
+
+  .topbar-role {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  .topbar-user {
+    @include flex(row, center, flex-end, $spacing-3);
+    font-size: $font-size-sm;
+
+    button {
+      @include button-reset;
+      color: $color-text-secondary;
+      border: 1px solid $color-border;
+      padding: $spacing-2 $spacing-3;
+      border-radius: $radius-sm;
+
+      &:hover {
+        color: $color-danger;
+        border-color: $color-danger;
+      }
+    }
+  }
+}
+
+.dashboard-content {
+  padding: $spacing-6;
+  flex: 1;
+  overflow-y: auto;
+  @include scrollbar-thin;
+}
+
+// Shared stat-card grid used by developer + admin overview pages
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-4;
+  margin-bottom: $spacing-6;
+}
+
+.stat-card {
+  @include card;
+  padding: $spacing-5;
+
+  .stat-label {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  .stat-value {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    margin-top: $spacing-1;
+  }
+}

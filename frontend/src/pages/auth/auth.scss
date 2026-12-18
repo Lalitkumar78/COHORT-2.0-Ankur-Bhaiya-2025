@@ -1,0 +1,103 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.auth-page {
+  min-height: 100vh;
+  @include flex(row, center, center);
+  background: radial-gradient(circle at top, $color-surface-alt, $color-bg 60%);
+  padding: $spacing-5;
+}
+
+.auth-card {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  padding: $spacing-6;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+
+  h1 {
+    font-size: $font-size-xl;
+  }
+
+  .auth-subtitle {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    margin-top: -$spacing-2;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-1;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  input {
+    background: $color-surface-alt;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: $spacing-3;
+    color: $color-text-primary;
+    font-size: $font-size-md;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+    }
+  }
+
+  .field-error {
+    color: $color-danger;
+    font-size: $font-size-xs;
+  }
+
+  .auth-link-inline {
+    align-self: flex-end;
+    font-size: $font-size-xs;
+    color: $color-primary;
+  }
+
+  button[type='submit'] {
+    @include button-reset;
+    background: $color-primary;
+    color: white;
+    padding: $spacing-3;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    transition: background $transition-fast;
+
+    &:hover {
+      background: $color-primary-hover;
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .github-btn {
+    @include flex(row, center, center);
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: $spacing-3;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+
+    &:hover {
+      background: $color-surface-alt;
+    }
+  }
+
+  .auth-footer {
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+
+    a {
+      color: $color-primary;
+    }
+  }
+}
